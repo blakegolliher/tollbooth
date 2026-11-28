@@ -5,6 +5,12 @@ Decisions behind entries are in `docs/DECISIONS.md` (D-nnn) and `docs/adr/`.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-28
+
+A maintenance release: the showback string fix and a rebuild on Go 1.27.4. Upgrading from 0.1.0
+needs no config change. A 0.1.0 showback file that `tollbooth usage verify` lists as unreadable
+was written with a Go escape (see Fixed) and stays unreadable; files 0.1.1 writes are JSON.
+
 ### Fixed
 
 - Showback files write every string field as a JSON string. An access key or bucket name holding
