@@ -574,6 +574,32 @@ func TestConcurrentRecordAcrossSeal(t *testing.T) {
 	}
 }
 
+// Whatever bytes the proxy hands to Record come back out of the file. Access keys and bucket
+// names are copied from the request unvalidated (s3id), and the encoder once wrote some of them
+// as Go escapes (\x7f, \a, \U000e0001) that no JSON reader accepts: one such request left the
+// hour's snapshot unreadable, so a query over it failed and a restart skipped it (D-065).
+// Invalid UTF-8 cannot travel in a JSON string and comes back as U+FFFD.
+func TestStringsRoundTripThroughTheFile(t *testing.T) {
+	for _, c := range []struct{ in, want string }{
+		{"AK\x7f", "AK\x7f"},
+		{"\x00\x01\a\b\v\f\x1b", "\x00\x01\a\b\v\f\x1b"},
+		{`q"b\s/`, `q"b\s/`},
+		{"\U000e0001­ é", "\U000e0001­ é"},
+		{"AK\xff", "AK�"},
+	} {
+		r := newRig(t, "")
+		r.agg.Record(get(c.in, c.in, "k"), Status4xx, 1, 0)
+		r.st.Flush()
+		h, rows, err := ReadFile(CurrentPath(r.dir, "n1", h10))
+		if err != nil {
+			t.Fatalf("%q: %v", c.in, err)
+		}
+		if h.Requests != 1 || len(rows) != 1 || rows[0].ak != c.want || rows[0].bucket != c.want {
+			t.Fatalf("%q: header %+v rows %+v, want one row with access key and bucket %q", c.in, h, rows, c.want)
+		}
+	}
+}
+
 func FuzzRead(f *testing.F) {
 	r := newRig(f, ", dimensions: [access_key, bucket, prefix, source_ip, operation, status_class]")
 	r.agg.Record(get("AK", "b", "k"), Status2xx, 3, 4)
@@ -584,16 +610,27 @@ func FuzzRead(f *testing.F) {
 	f.Add([]byte(`{"schema_version":1,"node_id":"n","hour_utc":1,"rows":0,"requests":0,"bytes_in":0,"bytes_out":0,"partial":false,"recovered":false,"written_at":0}` + "\n"))
 	f.Add([]byte("\n"))
 	f.Add([]byte(`{"schema_version":1}` + "\n" + `{"operation":"GetObject","status_class":"2xx","requests":1,"source_ip":"::1"}` + "\n"))
+	// The nightly's failures, 2026-11-10 to 11-28: strings the encoder wrote as \x, \a, \v, or
+	// \U escapes (D-065). A raw 0xff inside a JSON string reads as U+FFFD.
+	f.Add([]byte(`{"schema_version":1,"node_id":"\u007f\u0007"}` + "\n" + `{"operation":"GetObject","status_class":"2xx","access_key":"\u000b󠀁","bucket":"` + "\xff" + `"}` + "\n"))
 	f.Fuzz(func(t *testing.T, data []byte) {
 		h, rows, err := Read(bytes.NewReader(data))
 		if err != nil {
 			return
 		}
-		// Whatever parsed re-encodes and parses again to the same rows.
+		// Whatever parsed re-encodes and parses again to the same header and rows. Every row is
+		// written with all four optional dimensions, so only which ones the input carried differs.
 		b := encode(nil, h.NodeID, h.Hour, rows, dimAccessKey|dimBucket|dimPrefix|dimSourceIP, h.Partial, h.Recovered, time.Unix(h.WrittenAt, 0))
 		h2, rows2, err := Read(bytes.NewReader(b))
-		if err != nil || len(rows2) != len(rows) || h2.Hour != h.Hour {
-			t.Fatalf("re-read: %v", err)
+		if err != nil || len(rows2) != len(rows) || h2.Hour != h.Hour || h2.NodeID != h.NodeID {
+			t.Fatalf("re-read: %v (header %+v, want node %q hour %d, %d rows)", err, h2, h.NodeID, h.Hour, len(rows))
+		}
+		for i := range rows {
+			want, got := rows[i], rows2[i]
+			want.present, got.present = 0, 0
+			if got != want {
+				t.Fatalf("row %d re-read as %+v, want %+v", i, got, want)
+			}
 		}
 	})
 }
