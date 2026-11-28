@@ -584,8 +584,8 @@ func TestStringsRoundTripThroughTheFile(t *testing.T) {
 		{"AK\x7f", "AK\x7f"},
 		{"\x00\x01\a\b\v\f\x1b", "\x00\x01\a\b\v\f\x1b"},
 		{`q"b\s/`, `q"b\s/`},
-		{"\U000e0001­ é", "\U000e0001­ é"},
-		{"AK\xff", "AK�"},
+		{"\U000e0001\u00ad\u2028é", "\U000e0001\u00ad\u2028é"},
+		{"AK\xff", "AK\uFFFD"},
 	} {
 		r := newRig(t, "")
 		r.agg.Record(get(c.in, c.in, "k"), Status4xx, 1, 0)
@@ -612,7 +612,7 @@ func FuzzRead(f *testing.F) {
 	f.Add([]byte(`{"schema_version":1}` + "\n" + `{"operation":"GetObject","status_class":"2xx","requests":1,"source_ip":"::1"}` + "\n"))
 	// The nightly's failures, 2026-11-10 to 11-28: strings the encoder wrote as \x, \a, \v, or
 	// \U escapes (D-065). A raw 0xff inside a JSON string reads as U+FFFD.
-	f.Add([]byte(`{"schema_version":1,"node_id":"\u007f\u0007"}` + "\n" + `{"operation":"GetObject","status_class":"2xx","access_key":"\u000b󠀁","bucket":"` + "\xff" + `"}` + "\n"))
+	f.Add([]byte(`{"schema_version":1,"node_id":"\u007f\u0007"}` + "\n" + `{"operation":"GetObject","status_class":"2xx","access_key":"\u000b\udb40\udc01","bucket":"` + "\xff" + `"}` + "\n"))
 	f.Fuzz(func(t *testing.T, data []byte) {
 		h, rows, err := Read(bytes.NewReader(data))
 		if err != nil {
