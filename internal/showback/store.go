@@ -16,6 +16,7 @@ package showback
 
 import (
 	"context"
+	"encoding/json/jsontext"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -83,39 +84,48 @@ func (r *Row) less(o *Row) bool {
 	return r.status < o.status
 }
 
+// appendString appends s as a JSON string literal. strconv.AppendQuote is not JSON: it writes
+// \x7f, \a, \v and \U0001xxxx, which every JSON reader (Read included) rejects, so one access key
+// with such a byte made its whole hour unreadable. Invalid UTF-8 becomes U+FFFD, since a JSON
+// string cannot carry raw bytes (D-065); the error that reports it is not a write failure.
+func appendString(b []byte, s string) []byte {
+	b, _ = jsontext.AppendQuote(b, s)
+	return b
+}
+
 // appendRow encodes one row as a JSON line with exactly the configured dimensions.
 func appendRow(b []byte, r *Row, dims uint8) []byte {
 	b = append(b, `{"hour_utc":`...)
 	b = strconv.AppendInt(b, r.Hour, 10)
 	b = append(b, `,"node_id":`...)
-	b = strconv.AppendQuote(b, r.NodeID)
+	b = appendString(b, r.NodeID)
 	if dims&dimAccessKey != 0 {
 		b = append(b, `,"access_key":`...)
-		b = strconv.AppendQuote(b, r.ak)
+		b = appendString(b, r.ak)
 	}
 	if dims&dimBucket != 0 {
 		b = append(b, `,"bucket":`...)
-		b = strconv.AppendQuote(b, r.bucket)
+		b = appendString(b, r.bucket)
 	}
 	if dims&dimPrefix != 0 {
 		b = append(b, `,"prefix":`...)
-		b = strconv.AppendQuote(b, r.prefix)
+		b = appendString(b, r.prefix)
 	}
 	if dims&dimSourceIP != 0 {
 		b = append(b, `,"source_ip":`...)
 		switch {
 		case r.ip == overflowIP:
-			b = strconv.AppendQuote(b, Overflow)
+			b = appendString(b, Overflow)
 		case r.ip.IsValid():
-			b = strconv.AppendQuote(b, r.ip.String())
+			b = appendString(b, r.ip.String())
 		default:
 			b = append(b, `""`...)
 		}
 	}
 	b = append(b, `,"operation":`...)
-	b = strconv.AppendQuote(b, r.op.String())
+	b = appendString(b, r.op.String())
 	b = append(b, `,"status_class":`...)
-	b = strconv.AppendQuote(b, r.status.String())
+	b = appendString(b, r.status.String())
 	b = append(b, `,"requests":`...)
 	b = strconv.AppendInt(b, r.requests, 10)
 	b = append(b, `,"bytes_in":`...)
@@ -129,7 +139,7 @@ func appendHeader(b []byte, h *Header) []byte {
 	b = append(b, `{"schema_version":`...)
 	b = strconv.AppendInt(b, int64(h.SchemaVersion), 10)
 	b = append(b, `,"node_id":`...)
-	b = strconv.AppendQuote(b, h.NodeID)
+	b = appendString(b, h.NodeID)
 	b = append(b, `,"hour_utc":`...)
 	b = strconv.AppendInt(b, h.Hour, 10)
 	b = append(b, `,"rows":`...)

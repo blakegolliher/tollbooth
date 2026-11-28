@@ -1,8 +1,9 @@
 name: nightly
 
 # Nightly adds the one-hour fuzz and the regression benchmarks with the ±10% threshold against the
-# committed baseline (docs/SPEC.md, Test plan categories 4 and 10). Fixed runner label so
-# benchmark numbers are comparable night to night.
+# committed baseline (docs/SPEC.md, Test plan categories 4 and 10). ubuntu-latest is not one
+# machine: 18 nights to 2026-11-28 drew six CPU models. The comparison therefore enforces timings
+# only when this run's cpu: line matches the baseline's, and allocation counts always (D-063).
 
 on:
   schedule:
@@ -31,7 +32,11 @@ jobs:
         if: always()
         with:
           name: fuzz-logs
-          path: run/
+          # testdata/fuzz holds the minimized failing input a crash writes; without it the 14
+          # FuzzRead failures of 2026-11-10 to 11-28 could not be replayed (D-065).
+          path: |
+            run/
+            **/testdata/fuzz/**
           if-no-files-found: ignore
 
   bench-regression:

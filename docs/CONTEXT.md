@@ -6,14 +6,15 @@ assumptions.
 
 ## Toolchain
 
-- Target Go: **1.27.3** (current stable, go.dev `VERSION`, 2026-11-08). `go.mod` pins `go 1.27.3`;
+- Target Go: **1.27.4** (current stable, go.dev `VERSION`, 2026-11-28; 1.27.3 until GO-2026-6859,
+  D-066). `go.mod` pins `go 1.27.4`;
   `go mod tidy` drops a `toolchain` line equal to the `go` line, so the `go` directive alone is the
   pin. CI uses `go-version-file: go.mod`, so CI and local builds are identical.
 - Dev box: RHEL 9 (`5.14.0-570.17.1.el9_6.x86_64`), **2 vCPUs** (`nproc` 2 on an AMD EPYC 7402P host; Go
   sees `GOMAXPROCS=2`), so local benchmark numbers are indicative only and `-race` suites run slowly
   while a fuzz run is going. Packaged Go **1.25.3** with `GOTOOLCHAIN=local`
-  in the distribution's `go.env`. The Makefile exports `GOTOOLCHAIN=auto`, which downloads 1.27.3
-  into the module cache on first use (verified 2026-11-08). Running `go` outside `make` needs
+  in the distribution's `go.env`. The Makefile exports `GOTOOLCHAIN=auto`, which downloads the pinned
+  toolchain into the module cache on first use (verified 2026-11-08). Running `go` outside `make` needs
   `GOTOOLCHAIN=auto` in the environment.
 - Tool binaries are pinned in the Makefile and installed into `./bin` (golangci-lint v2.15.0,
   go-licenses v2.0.1, govulncheck v1.9.0; all installed and run clean on 2026-11-08).

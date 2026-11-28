@@ -65,6 +65,13 @@ missing file means the node was not running, which `verify` reports as downtime.
 | `bytes_in` | int64 | always | Request body bytes actually read from the client. Headers excluded. |
 | `bytes_out` | int64 | always | Response body bytes actually written to the client. Headers excluded. |
 
+Every string field is a JSON string in UTF-8 (RFC 8259 escapes only). `access_key` and `bucket` are
+copied from the request as the proxy saw them, so they can hold control characters; those are
+escaped as `\u00XX`. A byte sequence that is not valid UTF-8 cannot travel in a JSON string and is
+written as U+FFFD, so two access keys that differ only in such bytes read back as one key with
+their counts summed. Files written by v0.1.0 used Go escapes (`\x7f`, `\a`) for some of these
+bytes and are unreadable; `verify` lists them (D-065).
+
 Dimensions not configured are absent from the row, not empty, so a query that groups by an
 absent dimension fails loudly instead of returning one `""` group.
 

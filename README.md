@@ -14,16 +14,16 @@ One binary and one file. You need an S3 endpoint and the access key you want to 
 ### 1. Get the binary
 
 Linux amd64 and arm64, statically linked. Download the tarball for your machine and `SHA256SUMS`
-from the [v0.1.0 release](https://github.com/blakegolliher/tollbooth/releases/tag/v0.1.0), then:
+from the [v0.1.1 release](https://github.com/blakegolliher/tollbooth/releases/tag/v0.1.1), then:
 
 ```
-sha256sum -c SHA256SUMS --ignore-missing    # tollbooth-v0.1.0-linux-amd64.tar.gz: OK
-tar -xzf tollbooth-v0.1.0-linux-amd64.tar.gz
-cd tollbooth-v0.1.0-linux-amd64
-./tollbooth version                         # tollbooth v0.1.0 (commit 5bf9ec6, ...)
+sha256sum -c SHA256SUMS --ignore-missing    # tollbooth-v0.1.1-linux-amd64.tar.gz: OK
+tar -xzf tollbooth-v0.1.1-linux-amd64.tar.gz
+cd tollbooth-v0.1.1-linux-amd64
+./tollbooth version                         # tollbooth v0.1.1 (commit ..., built ..., go1.27.4)
 ```
 
-Or build it: `make build` puts it in `bin/tollbooth` (Go 1.27.3; `GOTOOLCHAIN=auto` fetches it).
+Or build it: `make build` puts it in `bin/tollbooth` (Go 1.27.4; `GOTOOLCHAIN=auto` fetches it).
 
 ### 2. Write the limit
 
@@ -180,7 +180,7 @@ $ ./tollbooth usage query --group-by access_key,operation
 ACCESS_KEY            OPERATION  REQUESTS  BYTES_IN  BYTES_OUT  PARTIAL
 AKIAEXAMPLEKEY000001  GetObject  300       0         835584     true
 AKIAEXAMPLEKEY000001  PutObject  100       100       0          true
-AKIAOTHERKEY00000002  GetObject  200       0         819200     true
+AKIAEXAMPLEOTHER0002  GetObject  200       0         819200     true
 
 1 files, 3 groups, 600 requests, 100 bytes in, 1654784 bytes out; includes the open hour (partial)
 ```
@@ -215,7 +215,7 @@ limits:
     per: bucket
 
   - name: revoked-key                 # the stop button
-    access_key: AKIAREVOKED000000001
+    access_key: AKIAEXAMPLEREVOKED01
     blocked: true
 ```
 
@@ -224,7 +224,8 @@ defaults.
 
 ## Status
 
-**v0.1.0.** Every feature of the specification is built and gated. Verified: 293 cases comparing
+**v0.1.1** (v0.1.0 plus the showback string fix and a Go 1.27.4 rebuild). Every feature of the
+specification is built and gated. Verified: 293 cases comparing
 a request sent directly with the same request sent through the proxy, 0 differences, against each
 of three backends, and 184 such cases with 0 differences against a VAST 5.5.3 cluster; six client
 tools with 0 failures; a 24-hour soak with fault injection and 0 unexplained errors. **Not yet

@@ -2,7 +2,12 @@
 
 Current phase: **none in progress.** Phase 5 (Hardening and v0.1.0) passed its gate and
 **v0.1.0 was tagged on 2026-11-10** (tags `phase-5` and `v0.1.0` on `main` at 5bf9ec6; release
-artifacts for linux amd64 and arm64 are on the GitHub release). Phase 6 is a backlog: it starts on
+artifacts for linux amd64 and arm64 are on the GitHub release). **v0.1.1, 2026-11-28**, is a
+maintenance release from PR #45: the showback string fix (D-065), Go 1.27.4 for GO-2026-6859
+(D-066), and the nightly green again on a re-recorded bench baseline (D-067); tag `v0.1.1` on the
+merge of PR #45, artifacts on its GitHub release. It does not include the reference-node run that
+ADR-0005 made the v0.1.1 gate; that run now gates the next release that claims the four
+end-to-end targets (D-068). Phase 6 is a backlog: it starts on
 Blake's word, one ADR per item.
 
 ## Phases

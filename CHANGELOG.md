@@ -5,6 +5,30 @@ Decisions behind entries are in `docs/DECISIONS.md` (D-nnn) and `docs/adr/`.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-28
+
+A maintenance release: the showback string fix and a rebuild on Go 1.27.4. Upgrading from 0.1.0
+needs no config change. A 0.1.0 showback file that `tollbooth usage verify` lists as unreadable
+was written with a Go escape (see Fixed) and stays unreadable; files 0.1.1 writes are JSON.
+
+The four end-to-end performance targets listed under 0.1.0 are still **unverified**. ADR-0005
+made the reference-node run the gate for 0.1.1; this maintenance release does not include it, and
+the run now gates the next release that claims those targets (D-068).
+
+### Fixed
+
+- Showback files write every string field as a JSON string. An access key or bucket name holding
+  a control character, DEL, or bytes that are not UTF-8 was written as a Go escape (`\x7f`), and
+  that one request made the hour's file unreadable to `usage query`, restart recovery, `usage
+  verify`, and DuckDB. Bytes that are not UTF-8 are now stored as U+FFFD (D-065).
+
+### Security
+
+- Built with Go 1.27.4 (was 1.27.3), which fixes GO-2026-6859 (CVE-2026-97054): an HTTP/1 server
+  using `MaxBytesReader` could panic on a header race. tollbooth's code does not call
+  `MaxBytesReader`, so no exposure is known, but `govulncheck` reports every `net/http` user and
+  v0.1.0 binaries carry the affected release (D-066).
+
 ## [0.1.0] - 2026-11-10
 
 The first tagged release: a transparent S3 reverse proxy with inline rate limiting and hourly
