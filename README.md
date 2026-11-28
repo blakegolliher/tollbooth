@@ -23,7 +23,7 @@ cd tollbooth-v0.1.0-linux-amd64
 ./tollbooth version                         # tollbooth v0.1.0 (commit 5bf9ec6, ...)
 ```
 
-Or build it: `make build` puts it in `bin/tollbooth` (Go 1.27.3; `GOTOOLCHAIN=auto` fetches it).
+Or build it: `make build` puts it in `bin/tollbooth` (Go 1.27.4; `GOTOOLCHAIN=auto` fetches it).
 
 ### 2. Write the limit
 
