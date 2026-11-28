@@ -4,7 +4,9 @@ Status: **accepted** (Blake, 2026-11-10, answering Gate 5 questions 1 to 3): (1)
 v0.1.0 with the four end-to-end rows published as unverified on the reference node and that run
 made the gate for v0.1.1; (2) stay on Go, reopened only by a reference-node profile that puts the
 runtime rather than the kernel at the top; (3) elbencho replaces warp as the external cross-check.
-Proposed in Phase 5 on 2026-11-09.
+Proposed in Phase 5 on 2026-11-09. **Amended 2026-11-28 (Blake, D-068): v0.1.1 is a maintenance
+release without the reference-node run; that run now gates the next release that claims the four
+end-to-end targets.**
 
 ## Context
 

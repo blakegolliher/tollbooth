@@ -11,6 +11,10 @@ A maintenance release: the showback string fix and a rebuild on Go 1.27.4. Upgra
 needs no config change. A 0.1.0 showback file that `tollbooth usage verify` lists as unreadable
 was written with a Go escape (see Fixed) and stays unreadable; files 0.1.1 writes are JSON.
 
+The four end-to-end performance targets listed under 0.1.0 are still **unverified**. ADR-0005
+made the reference-node run the gate for 0.1.1; this maintenance release does not include it, and
+the run now gates the next release that claims those targets (D-068).
+
 ### Fixed
 
 - Showback files write every string field as a JSON string. An access key or bucket name holding
