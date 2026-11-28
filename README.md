@@ -180,7 +180,7 @@ $ ./tollbooth usage query --group-by access_key,operation
 ACCESS_KEY            OPERATION  REQUESTS  BYTES_IN  BYTES_OUT  PARTIAL
 AKIAEXAMPLEKEY000001  GetObject  300       0         835584     true
 AKIAEXAMPLEKEY000001  PutObject  100       100       0          true
-AKIAOTHERKEY00000002  GetObject  200       0         819200     true
+AKIAEXAMPLEOTHER0002  GetObject  200       0         819200     true
 
 1 files, 3 groups, 600 requests, 100 bytes in, 1654784 bytes out; includes the open hour (partial)
 ```
@@ -215,7 +215,7 @@ limits:
     per: bucket
 
   - name: revoked-key                 # the stop button
-    access_key: AKIAREVOKED000000001
+    access_key: AKIAEXAMPLEREVOKED01
     blocked: true
 ```
 
