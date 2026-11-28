@@ -5,6 +5,13 @@ Decisions behind entries are in `docs/DECISIONS.md` (D-nnn) and `docs/adr/`.
 
 ## [Unreleased]
 
+### Fixed
+
+- Showback files write every string field as a JSON string. An access key or bucket name holding
+  a control character, DEL, or bytes that are not UTF-8 was written as a Go escape (`\x7f`), and
+  that one request made the hour's file unreadable to `usage query`, restart recovery, `usage
+  verify`, and DuckDB. Bytes that are not UTF-8 are now stored as U+FFFD (D-065).
+
 ## [0.1.0] - 2026-11-10
 
 The first tagged release: a transparent S3 reverse proxy with inline rate limiting and hourly
