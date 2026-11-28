@@ -1,6 +1,6 @@
-# Benchmark baseline for make bench-compare (test/bench/compare). Recorded by nightly run 42885875806
-# on 2026-11-10 at commit 47da8e0 (the final Phase 5 build), hosted runner, CPU below. Timings are
-# enforced only against a run on the same CPU model; allocation counts always (D-063).
+# Benchmark baseline for make bench-compare (test/bench/compare). Recorded by nightly run 46163800538
+# on 2026-11-28 at commit c807548 (Go 1.27.4, the showback JSON fix), hosted runner, CPU below.
+# Timings are enforced only against a run on the same CPU model; allocation counts always (D-063, D-067).
 ?   	github.com/blakegolliher/tollbooth/bench/loadgen	[no test files]
 ?   	github.com/blakegolliher/tollbooth/bench/nullbackend	[no test files]
 ?   	github.com/blakegolliher/tollbooth/bench/nullbackend/cmd/nullbackend	[no test files]
@@ -9,195 +9,201 @@ ok  	github.com/blakegolliher/tollbooth/cmd/tollbooth	0.006s
 goos: linux
 goarch: amd64
 pkg: github.com/blakegolliher/tollbooth/cmd/tollbooth/tui
-cpu: INTEL(R) XEON(R) PLATINUM 8573C
-BenchmarkChart-4        	   18373	     65256 ns/op	   17868 B/op	     166 allocs/op
-BenchmarkChart-4        	   18350	     65648 ns/op	   17867 B/op	     166 allocs/op
-BenchmarkChart-4        	   18399	     64986 ns/op	   17867 B/op	     166 allocs/op
-BenchmarkChart-4        	   18494	     65104 ns/op	   17867 B/op	     166 allocs/op
-BenchmarkChart-4        	   18496	     67523 ns/op	   17867 B/op	     166 allocs/op
-BenchmarkChart-4        	   18433	     64853 ns/op	   17867 B/op	     166 allocs/op
-BenchmarkGraphsView-4   	    2136	    550451 ns/op	  137226 B/op	     956 allocs/op
-BenchmarkGraphsView-4   	    2188	    550068 ns/op	  137225 B/op	     956 allocs/op
-BenchmarkGraphsView-4   	    2185	    558650 ns/op	  137226 B/op	     956 allocs/op
-BenchmarkGraphsView-4   	    2191	    553895 ns/op	  137226 B/op	     956 allocs/op
-BenchmarkGraphsView-4   	    2186	    552907 ns/op	  137226 B/op	     956 allocs/op
-BenchmarkGraphsView-4   	    2173	    550112 ns/op	  137226 B/op	     956 allocs/op
-BenchmarkFormView-4     	    5174	    220229 ns/op	   64640 B/op	     867 allocs/op
-BenchmarkFormView-4     	    5236	    223207 ns/op	   64612 B/op	     867 allocs/op
-BenchmarkFormView-4     	    5190	    221347 ns/op	   64718 B/op	     867 allocs/op
-BenchmarkFormView-4     	    4627	    221460 ns/op	   64630 B/op	     867 allocs/op
-BenchmarkFormView-4     	    5318	    223158 ns/op	   64634 B/op	     867 allocs/op
-BenchmarkFormView-4     	    5052	    221755 ns/op	   64585 B/op	     867 allocs/op
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkChart-4        	   16630	     71996 ns/op	   17868 B/op	     166 allocs/op
+BenchmarkChart-4        	   16426	     72269 ns/op	   17867 B/op	     166 allocs/op
+BenchmarkChart-4        	   16809	     71379 ns/op	   17867 B/op	     166 allocs/op
+BenchmarkChart-4        	   16844	     71182 ns/op	   17867 B/op	     166 allocs/op
+BenchmarkChart-4        	   16689	     73593 ns/op	   17867 B/op	     166 allocs/op
+BenchmarkChart-4        	   15748	     74313 ns/op	   17867 B/op	     166 allocs/op
+BenchmarkGraphsView-4   	    1944	    601525 ns/op	  137226 B/op	     956 allocs/op
+BenchmarkGraphsView-4   	    1958	    602083 ns/op	  137225 B/op	     956 allocs/op
+BenchmarkGraphsView-4   	    1998	    605929 ns/op	  137227 B/op	     956 allocs/op
+BenchmarkGraphsView-4   	    1952	    608225 ns/op	  137224 B/op	     956 allocs/op
+BenchmarkGraphsView-4   	    1981	    604266 ns/op	  137224 B/op	     956 allocs/op
+BenchmarkGraphsView-4   	    1966	    605655 ns/op	  137225 B/op	     956 allocs/op
+BenchmarkFormView-4     	    5050	    229373 ns/op	   64389 B/op	     867 allocs/op
+BenchmarkFormView-4     	    4989	    230116 ns/op	   64614 B/op	     867 allocs/op
+BenchmarkFormView-4     	    4879	    230883 ns/op	   64394 B/op	     867 allocs/op
+BenchmarkFormView-4     	    5025	    229949 ns/op	   64465 B/op	     867 allocs/op
+BenchmarkFormView-4     	    4866	    230777 ns/op	   64309 B/op	     867 allocs/op
+BenchmarkFormView-4     	    5263	    231395 ns/op	   64418 B/op	     867 allocs/op
 PASS
-ok  	github.com/blakegolliher/tollbooth/cmd/tollbooth/tui	21.274s
+ok  	github.com/blakegolliher/tollbooth/cmd/tollbooth/tui	21.265s
 goos: linux
 goarch: amd64
 pkg: github.com/blakegolliher/tollbooth/internal/admin
-cpu: INTEL(R) XEON(R) PLATINUM 8573C
-BenchmarkObserve-4   	 9726553	       123.5 ns/op	       0 B/op	       0 allocs/op
-BenchmarkObserve-4   	 9663314	       124.4 ns/op	       0 B/op	       0 allocs/op
-BenchmarkObserve-4   	 9717080	       123.4 ns/op	       0 B/op	       0 allocs/op
-BenchmarkObserve-4   	 9659223	       124.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkObserve-4   	 9553680	       123.6 ns/op	       0 B/op	       0 allocs/op
-BenchmarkObserve-4   	 9646038	       125.3 ns/op	       0 B/op	       0 allocs/op
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkObserve-4   	29704045	        40.38 ns/op	       0 B/op	       0 allocs/op
+BenchmarkObserve-4   	28199833	        40.52 ns/op	       0 B/op	       0 allocs/op
+BenchmarkObserve-4   	29448154	        40.46 ns/op	       0 B/op	       0 allocs/op
+BenchmarkObserve-4   	29834215	        40.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkObserve-4   	29673656	        41.42 ns/op	       0 B/op	       0 allocs/op
+BenchmarkObserve-4   	29723764	        40.38 ns/op	       0 B/op	       0 allocs/op
 PASS
-ok  	github.com/blakegolliher/tollbooth/internal/admin	7.224s
+ok  	github.com/blakegolliher/tollbooth/internal/admin	7.193s
 goos: linux
 goarch: amd64
 pkg: github.com/blakegolliher/tollbooth/internal/config
-cpu: INTEL(R) XEON(R) PLATINUM 8573C
-BenchmarkParse-4         	    8313	    124729 ns/op	   50664 B/op	     913 allocs/op
-BenchmarkParse-4         	    9780	    122613 ns/op	   50660 B/op	     913 allocs/op
-BenchmarkParse-4         	    9772	    122176 ns/op	   50660 B/op	     913 allocs/op
-BenchmarkParse-4         	    9530	    121930 ns/op	   50660 B/op	     913 allocs/op
-BenchmarkParse-4         	    9734	    121918 ns/op	   50660 B/op	     913 allocs/op
-BenchmarkParse-4         	    9770	    122202 ns/op	   50660 B/op	     913 allocs/op
-BenchmarkReplaceRule-4   	    6848	    171519 ns/op	  133448 B/op	    1288 allocs/op
-BenchmarkReplaceRule-4   	    7101	    162030 ns/op	  133447 B/op	    1288 allocs/op
-BenchmarkReplaceRule-4   	    7149	    161868 ns/op	  133447 B/op	    1288 allocs/op
-BenchmarkReplaceRule-4   	    7489	    161864 ns/op	  133448 B/op	    1288 allocs/op
-BenchmarkReplaceRule-4   	    7663	    162267 ns/op	  133447 B/op	    1288 allocs/op
-BenchmarkReplaceRule-4   	    6957	    163257 ns/op	  133447 B/op	    1288 allocs/op
-BenchmarkFlatten-4       	   29816	     40315 ns/op	   26359 B/op	     486 allocs/op
-BenchmarkFlatten-4       	   29704	     40277 ns/op	   26359 B/op	     486 allocs/op
-BenchmarkFlatten-4       	   29931	     40218 ns/op	   26359 B/op	     486 allocs/op
-BenchmarkFlatten-4       	   29698	     40366 ns/op	   26358 B/op	     486 allocs/op
-BenchmarkFlatten-4       	   29888	     40058 ns/op	   26359 B/op	     486 allocs/op
-BenchmarkFlatten-4       	   29971	     40032 ns/op	   26359 B/op	     486 allocs/op
-BenchmarkSentence-4      	  109662	     10848 ns/op	    4969 B/op	     125 allocs/op
-BenchmarkSentence-4      	  109845	     10750 ns/op	    4969 B/op	     125 allocs/op
-BenchmarkSentence-4      	  111702	     10742 ns/op	    4969 B/op	     125 allocs/op
-BenchmarkSentence-4      	  110630	     10748 ns/op	    4969 B/op	     125 allocs/op
-BenchmarkSentence-4      	  110572	     10785 ns/op	    4969 B/op	     125 allocs/op
-BenchmarkSentence-4      	  111787	     10741 ns/op	    4969 B/op	     125 allocs/op
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkParse-4         	    8574	    140304 ns/op	   50666 B/op	     913 allocs/op
+BenchmarkParse-4         	    7978	    151758 ns/op	   50660 B/op	     913 allocs/op
+BenchmarkParse-4         	    8385	    147982 ns/op	   50660 B/op	     913 allocs/op
+BenchmarkParse-4         	    8234	    140630 ns/op	   50660 B/op	     913 allocs/op
+BenchmarkParse-4         	    7898	    139390 ns/op	   50660 B/op	     913 allocs/op
+BenchmarkParse-4         	    8611	    139892 ns/op	   50660 B/op	     913 allocs/op
+BenchmarkReplaceRule-4   	    6346	    189276 ns/op	  133449 B/op	    1288 allocs/op
+BenchmarkReplaceRule-4   	    6112	    192821 ns/op	  133449 B/op	    1288 allocs/op
+BenchmarkReplaceRule-4   	    6188	    183495 ns/op	  133447 B/op	    1288 allocs/op
+BenchmarkReplaceRule-4   	    6343	    184882 ns/op	  133446 B/op	    1288 allocs/op
+BenchmarkReplaceRule-4   	    6428	    184933 ns/op	  133447 B/op	    1288 allocs/op
+BenchmarkReplaceRule-4   	    6426	    186997 ns/op	  133447 B/op	    1288 allocs/op
+BenchmarkFlatten-4       	   25964	     46119 ns/op	   26359 B/op	     486 allocs/op
+BenchmarkFlatten-4       	   26197	     46002 ns/op	   26359 B/op	     486 allocs/op
+BenchmarkFlatten-4       	   26294	     46037 ns/op	   26359 B/op	     486 allocs/op
+BenchmarkFlatten-4       	   25740	     46646 ns/op	   26359 B/op	     486 allocs/op
+BenchmarkFlatten-4       	   25752	     46265 ns/op	   26359 B/op	     486 allocs/op
+BenchmarkFlatten-4       	   25420	     46686 ns/op	   26359 B/op	     486 allocs/op
+BenchmarkSentence-4      	  100527	     11993 ns/op	    4969 B/op	     125 allocs/op
+BenchmarkSentence-4      	   99003	     12041 ns/op	    4969 B/op	     125 allocs/op
+BenchmarkSentence-4      	   97140	     12201 ns/op	    4969 B/op	     125 allocs/op
+BenchmarkSentence-4      	   98078	     12099 ns/op	    4969 B/op	     125 allocs/op
+BenchmarkSentence-4      	   97338	     12199 ns/op	    4969 B/op	     125 allocs/op
+BenchmarkSentence-4      	   99277	     12135 ns/op	    4969 B/op	     125 allocs/op
 PASS
-ok  	github.com/blakegolliher/tollbooth/internal/config	28.424s
+ok  	github.com/blakegolliher/tollbooth/internal/config	28.575s
 goos: linux
 goarch: amd64
 pkg: github.com/blakegolliher/tollbooth/internal/limiter
-cpu: INTEL(R) XEON(R) PLATINUM 8573C
-BenchmarkDecide100Rules-4           	 2393601	       488.4 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecide100Rules-4           	 2401350	       487.6 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecide100Rules-4           	 2392462	       487.9 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecide100Rules-4           	 2383711	       491.3 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecide100Rules-4           	 2404261	       486.3 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecide100Rules-4           	 2401413	       487.1 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecide100RulesAllMatch-4   	   59818	     20005 ns/op	       1 B/op	       0 allocs/op
-BenchmarkDecide100RulesAllMatch-4   	   59766	     20095 ns/op	       1 B/op	       0 allocs/op
-BenchmarkDecide100RulesAllMatch-4   	   59968	     20082 ns/op	       1 B/op	       0 allocs/op
-BenchmarkDecide100RulesAllMatch-4   	   59634	     20037 ns/op	       1 B/op	       0 allocs/op
-BenchmarkDecide100RulesAllMatch-4   	   59859	     19998 ns/op	       1 B/op	       0 allocs/op
-BenchmarkDecide100RulesAllMatch-4   	   59527	     20061 ns/op	       1 B/op	       0 allocs/op
-BenchmarkDecideNoRules-4            	100000000	        11.82 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecideNoRules-4            	99228498	        11.87 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecideNoRules-4            	100000000	        11.80 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecideNoRules-4            	100000000	        11.83 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecideNoRules-4            	100000000	        11.83 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecideNoRules-4            	100000000	        11.83 ns/op	       0 B/op	       0 allocs/op
-BenchmarkMatch100Rules-4            	  940167	      1274 ns/op	       0 B/op	       0 allocs/op
-BenchmarkMatch100Rules-4            	  935636	      1276 ns/op	       0 B/op	       0 allocs/op
-BenchmarkMatch100Rules-4            	  923931	      1298 ns/op	       0 B/op	       0 allocs/op
-BenchmarkMatch100Rules-4            	  935430	      1292 ns/op	       0 B/op	       0 allocs/op
-BenchmarkMatch100Rules-4            	  913956	      1313 ns/op	       0 B/op	       0 allocs/op
-BenchmarkMatch100Rules-4            	  903385	      1293 ns/op	       0 B/op	       0 allocs/op
-BenchmarkGCRA-4                     	14819464	        80.98 ns/op	       0 B/op	       0 allocs/op
-BenchmarkGCRA-4                     	14777738	        80.85 ns/op	       0 B/op	       0 allocs/op
-BenchmarkGCRA-4                     	12608965	        95.10 ns/op	       0 B/op	       0 allocs/op
-BenchmarkGCRA-4                     	14795134	        80.93 ns/op	       0 B/op	       0 allocs/op
-BenchmarkGCRA-4                     	14064060	        85.28 ns/op	       0 B/op	       0 allocs/op
-BenchmarkGCRA-4                     	14797482	        80.87 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecideParallel-4           	 4270288	       297.5 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecideParallel-4           	 3966002	       324.4 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecideParallel-4           	 4019446	       298.5 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecideParallel-4           	 4034522	       290.3 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecideParallel-4           	 4155435	       293.5 ns/op	       0 B/op	       0 allocs/op
-BenchmarkDecideParallel-4           	 3817267	       314.7 ns/op	       0 B/op	       0 allocs/op
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkDecide100Rules-4           	 2390094	       485.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecide100Rules-4           	 2379212	       487.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecide100Rules-4           	 2377680	       487.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecide100Rules-4           	 2397072	       483.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecide100Rules-4           	 2367186	       489.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecide100Rules-4           	 2387170	       485.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecide100RulesAllMatch-4   	   56317	     21312 ns/op	       1 B/op	       0 allocs/op
+BenchmarkDecide100RulesAllMatch-4   	   56372	     21255 ns/op	       1 B/op	       0 allocs/op
+BenchmarkDecide100RulesAllMatch-4   	   56496	     21390 ns/op	       1 B/op	       0 allocs/op
+BenchmarkDecide100RulesAllMatch-4   	   55636	     21485 ns/op	       1 B/op	       0 allocs/op
+BenchmarkDecide100RulesAllMatch-4   	   56599	     21174 ns/op	       1 B/op	       0 allocs/op
+BenchmarkDecide100RulesAllMatch-4   	   56432	     21244 ns/op	       1 B/op	       0 allocs/op
+BenchmarkDecideNoRules-4            	78214717	        15.29 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecideNoRules-4            	77959821	        15.29 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecideNoRules-4            	78565272	        15.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecideNoRules-4            	78159188	        15.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecideNoRules-4            	78254215	        15.29 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecideNoRules-4            	74514162	        15.30 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMatch100Rules-4            	  856255	      1426 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMatch100Rules-4            	  827712	      1460 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMatch100Rules-4            	  825135	      1418 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMatch100Rules-4            	  836227	      1448 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMatch100Rules-4            	  841647	      1417 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMatch100Rules-4            	  827912	      1455 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGCRA-4                     	13094025	        91.66 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGCRA-4                     	13089548	        91.82 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGCRA-4                     	13102670	        91.65 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGCRA-4                     	13084548	        92.09 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGCRA-4                     	13096330	        91.81 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGCRA-4                     	13057411	        91.66 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecideParallel-4           	 5291412	       226.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecideParallel-4           	 5058714	       228.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecideParallel-4           	 5361728	       221.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecideParallel-4           	 5429355	       231.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecideParallel-4           	 5387780	       227.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecideParallel-4           	 5309174	       227.1 ns/op	       0 B/op	       0 allocs/op
 PASS
-ok  	github.com/blakegolliher/tollbooth/internal/limiter	45.958s
+ok  	github.com/blakegolliher/tollbooth/internal/limiter	44.438s
 goos: linux
 goarch: amd64
 pkg: github.com/blakegolliher/tollbooth/internal/proxy
-cpu: INTEL(R) XEON(R) PLATINUM 8573C
-BenchmarkSmallGET-4           	  476307	      2222 ns/op	     898 B/op	       7 allocs/op
-BenchmarkSmallGET-4           	  511228	      2205 ns/op	     899 B/op	       7 allocs/op
-BenchmarkSmallGET-4           	  513224	      2189 ns/op	     899 B/op	       7 allocs/op
-BenchmarkSmallGET-4           	  524734	      2332 ns/op	     896 B/op	       7 allocs/op
-BenchmarkSmallGET-4           	  506886	      2196 ns/op	     903 B/op	       7 allocs/op
-BenchmarkSmallGET-4           	  508815	      2196 ns/op	     895 B/op	       7 allocs/op
-BenchmarkSmallGETEndToEnd-4   	    6680	    156561 ns/op	   14404 B/op	     164 allocs/op
-BenchmarkSmallGETEndToEnd-4   	    6972	    156601 ns/op	   13892 B/op	     164 allocs/op
-BenchmarkSmallGETEndToEnd-4   	    7098	    157090 ns/op	   14036 B/op	     164 allocs/op
-BenchmarkSmallGETEndToEnd-4   	    7082	    148839 ns/op	   14024 B/op	     164 allocs/op
-BenchmarkSmallGETEndToEnd-4   	    7212	    152244 ns/op	   13967 B/op	     164 allocs/op
-BenchmarkSmallGETEndToEnd-4   	    7201	    152520 ns/op	   13977 B/op	     164 allocs/op
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkDialNamedEndpoint-4   	    9886	    112546 ns/op	    2080 B/op	      37 allocs/op
+BenchmarkDialNamedEndpoint-4   	   10000	    112137 ns/op	    2080 B/op	      37 allocs/op
+BenchmarkDialNamedEndpoint-4   	   10000	    111720 ns/op	    2080 B/op	      37 allocs/op
+BenchmarkDialNamedEndpoint-4   	   10000	    111959 ns/op	    2080 B/op	      37 allocs/op
+BenchmarkDialNamedEndpoint-4   	   10000	    112898 ns/op	    2080 B/op	      37 allocs/op
+BenchmarkDialNamedEndpoint-4   	   10000	    115161 ns/op	    2080 B/op	      37 allocs/op
+BenchmarkSmallGET-4            	  489608	      2302 ns/op	     902 B/op	       7 allocs/op
+BenchmarkSmallGET-4            	  490033	      2304 ns/op	     903 B/op	       7 allocs/op
+BenchmarkSmallGET-4            	  475922	      2300 ns/op	     899 B/op	       7 allocs/op
+BenchmarkSmallGET-4            	  491448	      2300 ns/op	     901 B/op	       7 allocs/op
+BenchmarkSmallGET-4            	  484686	      2296 ns/op	     904 B/op	       7 allocs/op
+BenchmarkSmallGET-4            	  482202	      2308 ns/op	     904 B/op	       7 allocs/op
+BenchmarkSmallGETEndToEnd-4    	    4533	    250763 ns/op	   14272 B/op	     164 allocs/op
+BenchmarkSmallGETEndToEnd-4    	    4681	    248203 ns/op	   14140 B/op	     164 allocs/op
+BenchmarkSmallGETEndToEnd-4    	    4726	    248594 ns/op	   14103 B/op	     164 allocs/op
+BenchmarkSmallGETEndToEnd-4    	    4527	    252240 ns/op	   14041 B/op	     164 allocs/op
+BenchmarkSmallGETEndToEnd-4    	    4669	    247567 ns/op	   13864 B/op	     164 allocs/op
+BenchmarkSmallGETEndToEnd-4    	    4573	    248334 ns/op	   14345 B/op	     164 allocs/op
 PASS
-ok  	github.com/blakegolliher/tollbooth/internal/proxy	13.315s
+ok  	github.com/blakegolliher/tollbooth/internal/proxy	20.418s
 goos: linux
 goarch: amd64
 pkg: github.com/blakegolliher/tollbooth/internal/s3id
-cpu: INTEL(R) XEON(R) PLATINUM 8573C
-BenchmarkClassify-4                 	21605373	        55.45 ns/op	       0 B/op	       0 allocs/op
-BenchmarkClassify-4                 	21441399	        56.48 ns/op	       0 B/op	       0 allocs/op
-BenchmarkClassify-4                 	21731925	        54.52 ns/op	       0 B/op	       0 allocs/op
-BenchmarkClassify-4                 	22149340	        54.95 ns/op	       0 B/op	       0 allocs/op
-BenchmarkClassify-4                 	21836949	        55.24 ns/op	       0 B/op	       0 allocs/op
-BenchmarkClassify-4                 	21784675	        54.73 ns/op	       0 B/op	       0 allocs/op
-BenchmarkClassifyGetObject-4        	48694748	        24.64 ns/op	       0 B/op	       0 allocs/op
-BenchmarkClassifyGetObject-4        	48477223	        24.66 ns/op	       0 B/op	       0 allocs/op
-BenchmarkClassifyGetObject-4        	48605296	        24.65 ns/op	       0 B/op	       0 allocs/op
-BenchmarkClassifyGetObject-4        	48641810	        24.76 ns/op	       0 B/op	       0 allocs/op
-BenchmarkClassifyGetObject-4        	48668798	        24.62 ns/op	       0 B/op	       0 allocs/op
-BenchmarkClassifyGetObject-4        	48524877	        24.63 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParse-4                    	 4618476	       259.5 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParse-4                    	 4621687	       261.1 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParse-4                    	 4575295	       260.9 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParse-4                    	 4596025	       262.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParse-4                    	 4645248	       258.6 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParse-4                    	 4627276	       261.6 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParseGetObject100Rules-4   	 6157722	       192.1 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParseGetObject100Rules-4   	 6285728	       190.4 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParseGetObject100Rules-4   	 6302515	       191.4 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParseGetObject100Rules-4   	 6251547	       191.5 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParseGetObject100Rules-4   	 6295822	       191.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkParseGetObject100Rules-4   	 6300346	       190.8 ns/op	       0 B/op	       0 allocs/op
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkClassify-4                 	15759358	        75.39 ns/op	       0 B/op	       0 allocs/op
+BenchmarkClassify-4                 	15544677	        75.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkClassify-4                 	15970228	        75.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkClassify-4                 	15939376	        75.22 ns/op	       0 B/op	       0 allocs/op
+BenchmarkClassify-4                 	15773562	        77.10 ns/op	       0 B/op	       0 allocs/op
+BenchmarkClassify-4                 	15887916	        75.32 ns/op	       0 B/op	       0 allocs/op
+BenchmarkClassifyGetObject-4        	49901126	        24.01 ns/op	       0 B/op	       0 allocs/op
+BenchmarkClassifyGetObject-4        	48811045	        24.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkClassifyGetObject-4        	48630685	        24.27 ns/op	       0 B/op	       0 allocs/op
+BenchmarkClassifyGetObject-4        	49625674	        24.18 ns/op	       0 B/op	       0 allocs/op
+BenchmarkClassifyGetObject-4        	47569497	        24.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkClassifyGetObject-4        	48721596	        24.21 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParse-4                    	 4263129	       281.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParse-4                    	 4267468	       282.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParse-4                    	 4262190	       281.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParse-4                    	 4249672	       286.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParse-4                    	 4234054	       281.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParse-4                    	 4265125	       281.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParseGetObject100Rules-4   	 5350881	       225.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParseGetObject100Rules-4   	 5351725	       224.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParseGetObject100Rules-4   	 5342310	       227.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParseGetObject100Rules-4   	 5307147	       225.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParseGetObject100Rules-4   	 5284548	       225.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParseGetObject100Rules-4   	 5364175	       223.6 ns/op	       0 B/op	       0 allocs/op
 PASS
-ok  	github.com/blakegolliher/tollbooth/internal/s3id	28.819s
+ok  	github.com/blakegolliher/tollbooth/internal/s3id	28.698s
 goos: linux
 goarch: amd64
 pkg: github.com/blakegolliher/tollbooth/internal/showback
-cpu: INTEL(R) XEON(R) PLATINUM 8573C
-BenchmarkRecord-4              	 9254602	       129.2 ns/op	       0 B/op	       0 allocs/op
-BenchmarkRecord-4              	 9279422	       129.2 ns/op	       0 B/op	       0 allocs/op
-BenchmarkRecord-4              	 9130434	       130.5 ns/op	       0 B/op	       0 allocs/op
-BenchmarkRecord-4              	 9294177	       129.1 ns/op	       0 B/op	       0 allocs/op
-BenchmarkRecord-4              	 9302370	       128.9 ns/op	       0 B/op	       0 allocs/op
-BenchmarkRecord-4              	 9096802	       131.6 ns/op	       0 B/op	       0 allocs/op
-BenchmarkRecordParallel-4      	 6592093	       182.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkRecordParallel-4      	 7300965	       180.1 ns/op	       0 B/op	       0 allocs/op
-BenchmarkRecordParallel-4      	 6562755	       183.1 ns/op	       0 B/op	       0 allocs/op
-BenchmarkRecordParallel-4      	 6541735	       186.2 ns/op	       0 B/op	       0 allocs/op
-BenchmarkRecordParallel-4      	 6678340	       181.9 ns/op	       0 B/op	       0 allocs/op
-BenchmarkRecordParallel-4      	 6442356	       185.8 ns/op	       0 B/op	       0 allocs/op
-BenchmarkSnapshot10kTuples-4   	     147	   8029687 ns/op	  103386 B/op	      16 allocs/op
-BenchmarkSnapshot10kTuples-4   	     147	   8065872 ns/op	  103386 B/op	      16 allocs/op
-BenchmarkSnapshot10kTuples-4   	     147	   8046790 ns/op	  103386 B/op	      16 allocs/op
-BenchmarkSnapshot10kTuples-4   	     146	   8076618 ns/op	  104085 B/op	      16 allocs/op
-BenchmarkSnapshot10kTuples-4   	     145	   8132877 ns/op	  104795 B/op	      16 allocs/op
-BenchmarkSnapshot10kTuples-4   	     146	   8055490 ns/op	  104085 B/op	      16 allocs/op
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkRecord-4              	10005007	       119.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecord-4              	10027023	       118.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecord-4              	10097118	       119.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecord-4              	 9873630	       119.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecord-4              	10068303	       118.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecord-4              	10101955	       118.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecordParallel-4      	 8043585	       148.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecordParallel-4      	 8208567	       147.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecordParallel-4      	 8079364	       147.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecordParallel-4      	 8091306	       149.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecordParallel-4      	 8018185	       148.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRecordParallel-4      	 8122726	       145.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSnapshot10kTuples-4   	     187	   6362043 ns/op	   76414 B/op	      16 allocs/op
+BenchmarkSnapshot10kTuples-4   	     183	   6407980 ns/op	   78056 B/op	      16 allocs/op
+BenchmarkSnapshot10kTuples-4   	     187	   6328213 ns/op	   76414 B/op	      16 allocs/op
+BenchmarkSnapshot10kTuples-4   	     188	   6325153 ns/op	   76014 B/op	      16 allocs/op
+BenchmarkSnapshot10kTuples-4   	     187	   6284428 ns/op	   76414 B/op	      16 allocs/op
+BenchmarkSnapshot10kTuples-4   	     190	   6167530 ns/op	   75228 B/op	      16 allocs/op
 PASS
-ok  	github.com/blakegolliher/tollbooth/internal/showback	22.789s
+ok  	github.com/blakegolliher/tollbooth/internal/showback	22.404s
 goos: linux
 goarch: amd64
 pkg: github.com/blakegolliher/tollbooth/test/bench/compare
-cpu: INTEL(R) XEON(R) PLATINUM 8573C
-BenchmarkParse-4   	    3944	    268415 ns/op	 1139663 B/op	    1045 allocs/op
-BenchmarkParse-4   	    4904	    280358 ns/op	 1139661 B/op	    1045 allocs/op
-BenchmarkParse-4   	    4365	    286803 ns/op	 1139661 B/op	    1045 allocs/op
-BenchmarkParse-4   	    3784	    272159 ns/op	 1139661 B/op	    1045 allocs/op
-BenchmarkParse-4   	    4332	    265051 ns/op	 1139661 B/op	    1045 allocs/op
-BenchmarkParse-4   	    4668	    267677 ns/op	 1139661 B/op	    1045 allocs/op
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkParse-4   	    3440	    293655 ns/op	 1151565 B/op	    1401 allocs/op
+BenchmarkParse-4   	    4562	    276399 ns/op	 1151564 B/op	    1401 allocs/op
+BenchmarkParse-4   	    4422	    270903 ns/op	 1151563 B/op	    1401 allocs/op
+BenchmarkParse-4   	    4329	    270688 ns/op	 1151564 B/op	    1401 allocs/op
+BenchmarkParse-4   	    3883	    282550 ns/op	 1151565 B/op	    1401 allocs/op
+BenchmarkParse-4   	    4483	    267900 ns/op	 1151564 B/op	    1401 allocs/op
 PASS
-ok  	github.com/blakegolliher/tollbooth/test/bench/compare	7.120s
+ok  	github.com/blakegolliher/tollbooth/test/bench/compare	6.945s
 PASS
 ok  	github.com/blakegolliher/tollbooth/test/e2e	0.006s
 ?   	github.com/blakegolliher/tollbooth/test/s3diff	[no test files]
